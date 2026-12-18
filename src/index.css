@@ -1,0 +1,264 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =========================================================
+   QĪNG SHĪ — Dynamic Time-Based Design Token System
+   Morning (Celadon Mist) · Afternoon (Courtyard Kiln)
+   Evening (Lantern Plum) · Night (Jade Nocturne)
+   ========================================================= */
+
+:root,
+:root[data-time-theme="morning"] {
+  --bg: #f4f6f3;
+  --surface: #ffffff;
+  --surface-alt: #e7eee8;
+  --surface-elevated: #fcfdfb;
+  --glass-bg: rgba(244, 246, 243, 0.82);
+  --glass-border: rgba(43, 76, 67, 0.14);
+  --primary: #2b4c43;
+  --secondary: #687f74;
+  --accent: #b56a4a;
+  --text: #17221e;
+  --muted: #53635c;
+  --border: #d2ddd5;
+  --cta: #2b4c43;
+  --cta-text: #f6f8f5;
+  --cta-hover: #1e3831;
+  --hero-scrim: linear-gradient(180deg, rgba(20, 32, 27, 0.36) 0%, rgba(20, 32, 27, 0.52) 55%, rgba(20, 32, 27, 0.82) 100%);
+  --photo-filter: brightness(1.05) saturate(0.96) contrast(0.98);
+  --atmosphere-glow: radial-gradient(ellipse 80% 50% at 80% 10%, rgba(164, 198, 178, 0.28), transparent 70%);
+  --soft-shadow: 0 18px 48px -18px rgba(23, 34, 30, 0.16);
+  --badge-success: #2b6a4f;
+  --badge-warn: #9c6222;
+  --badge-danger: #9e3535;
+}
+
+:root[data-time-theme="afternoon"] {
+  --bg: #faf6f0;
+  --surface: #fffdf9;
+  --surface-alt: #f0e6d8;
+  --surface-elevated: #fffbf4;
+  --glass-bg: rgba(250, 246, 240, 0.84);
+  --glass-border: rgba(38, 70, 83, 0.14);
+  --primary: #264653;
+  --secondary: #5e6b55;
+  --accent: #c85a32;
+  --text: #1d1814;
+  --muted: #62564b;
+  --border: #e0d4c3;
+  --cta: #c85a32;
+  --cta-text: #fffdf9;
+  --cta-hover: #a74623;
+  --hero-scrim: linear-gradient(180deg, rgba(29, 21, 14, 0.34) 0%, rgba(29, 21, 14, 0.54) 55%, rgba(29, 21, 14, 0.84) 100%);
+  --photo-filter: brightness(1.02) saturate(1.08) contrast(1.03);
+  --atmosphere-glow: radial-gradient(ellipse 75% 55% at 15% 15%, rgba(214, 118, 72, 0.18), transparent 72%);
+  --soft-shadow: 0 20px 52px -18px rgba(40, 26, 16, 0.18);
+  --badge-success: #2f6b47;
+  --badge-warn: #a6621c;
+  --badge-danger: #a5342e;
+}
+
+:root[data-time-theme="evening"] {
+  --bg: #1f171d;
+  --surface: #2a2027;
+  --surface-alt: #352932;
+  --surface-elevated: #31252d;
+  --glass-bg: rgba(31, 23, 29, 0.78);
+  --glass-border: rgba(232, 201, 161, 0.18);
+  --primary: #e8c9a1;
+  --secondary: #b08291;
+  --accent: #d4845a;
+  --text: #f5ede4;
+  --muted: #bba9ac;
+  --border: #463541;
+  --cta: #d4845a;
+  --cta-text: #1f171d;
+  --cta-hover: #e39a73;
+  --hero-scrim: linear-gradient(180deg, rgba(24, 16, 22, 0.45) 0%, rgba(24, 16, 22, 0.64) 55%, rgba(31, 23, 29, 0.94) 100%);
+  --photo-filter: brightness(0.92) saturate(1.05) sepia(0.12) contrast(1.06);
+  --atmosphere-glow: radial-gradient(ellipse 70% 55% at 85% 20%, rgba(212, 132, 90, 0.2), transparent 72%);
+  --soft-shadow: 0 22px 58px -18px rgba(8, 4, 8, 0.65);
+  --badge-success: #79b897;
+  --badge-warn: #e0aa64;
+  --badge-danger: #e2807a;
+}
+
+:root[data-time-theme="night"] {
+  --bg: #0b1211;
+  --surface: #131e1c;
+  --surface-alt: #1a2825;
+  --surface-elevated: #172320;
+  --glass-bg: rgba(11, 18, 17, 0.8);
+  --glass-border: rgba(223, 199, 156, 0.18);
+  --primary: #dfc79c;
+  --secondary: #4e7d73;
+  --accent: #7baea3;
+  --text: #f1eee7;
+  --muted: #98a9a3;
+  --border: #263834;
+  --cta: #dfc79c;
+  --cta-text: #0b1211;
+  --cta-hover: #ebd6b0;
+  --hero-scrim: linear-gradient(180deg, rgba(8, 14, 13, 0.48) 0%, rgba(8, 14, 13, 0.68) 55%, rgba(11, 18, 17, 0.96) 100%);
+  --photo-filter: brightness(0.84) saturate(0.94) contrast(1.1);
+  --atmosphere-glow: radial-gradient(ellipse 70% 50% at 75% 8%, rgba(123, 174, 163, 0.16), transparent 72%);
+  --soft-shadow: 0 24px 62px -18px rgba(0, 0, 0, 0.72);
+  --badge-success: #7cc2a0;
+  --badge-warn: #e2b06b;
+  --badge-danger: #e1847f;
+}
+
+/* =========================================================
+   Sculptural Shape & Varied Border-Radius Tokens
+   ========================================================= */
+:root {
+  --radius-ctrl: 14px;
+  --radius-md: 24px;
+  --radius-card: 32px;
+  --radius-large: 48px;
+  --radius-organic-a: 48px 18px 44px 22px;
+  --radius-organic-b: 20px 52px 24px 48px;
+  --radius-organic-c: 44px 24px 52px 20px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    transition: background-color 520ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :root.dark body {
+    letter-spacing: 0.008em;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    text-wrap: balance;
+  }
+
+  .font-mono-num {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--cta-text);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.theme-transition {
+  transition: background-color 500ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.themed-photo {
+  filter: var(--photo-filter);
+  transition: filter 550ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.atmosphere-backdrop {
+  background-image: var(--atmosphere-glow);
+}
+
+.elevated-float {
+  box-shadow: var(--soft-shadow);
+}
+
+/* Sculptural clip / radius utility classes */
+.shape-organic-a {
+  border-radius: var(--radius-organic-a);
+}
+
+.shape-organic-b {
+  border-radius: var(--radius-organic-b);
+}
+
+.shape-organic-c {
+  border-radius: var(--radius-organic-c);
+}
+
+.shape-card {
+  border-radius: var(--radius-card);
+}
+
+.shape-ctrl {
+  border-radius: var(--radius-ctrl);
+}
+
+.shape-md {
+  border-radius: var(--radius-md);
+}
+
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Custom floating glass capsule */
+.glass-capsule {
+  background-color: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--soft-shadow);
+}
+
+/* Subtle hide scrollbar for horizontal pill strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Qīng Shī — Bluestone Courtyard Dining",
+  "description": "Contemporary Jiangnan and architectural Cantonese dining experience with dynamic time-based theming, interactive online ordering, table reservations, and a full restaurant management dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
