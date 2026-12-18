@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import type {
   AdminNotification,
@@ -111,7 +112,11 @@ export interface StoreSchema {
   configVersions: ConfigVersion[];
 }
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+const IS_VERCEL = Boolean(process.env.VERCEL || process.env.VERCEL_ENV);
+const SEED_STORE_PATH = path.resolve(process.cwd(), 'data', 'store.json');
+const DATA_DIR = IS_VERCEL
+  ? path.join(os.tmpdir(), 'qingshi-data')
+  : path.resolve(process.cwd(), 'data');
 const STORE_PATH = path.resolve(DATA_DIR, 'store.json');
 
 function ensureDir() {
@@ -288,14 +293,19 @@ let cachedStore: StoreSchema | null = null;
 
 export function getStore(): StoreSchema {
   if (cachedStore) return cachedStore;
-  ensureDir();
-  if (fs.existsSync(STORE_PATH)) {
+  const sourcePath = fs.existsSync(STORE_PATH)
+    ? STORE_PATH
+    : IS_VERCEL && fs.existsSync(SEED_STORE_PATH)
+      ? SEED_STORE_PATH
+      : null;
+
+  if (sourcePath) {
     try {
-      const raw = fs.readFileSync(STORE_PATH, 'utf-8');
+      const raw = fs.readFileSync(sourcePath, 'utf-8');
       const parsed = JSON.parse(raw) as StoreSchema;
       if (parsed && Array.isArray(parsed.menu) && parsed.settings) {
         cachedStore = hydrateLegacyStore(parsed);
-        saveStore(cachedStore);
+        if (sourcePath !== STORE_PATH) saveStore(cachedStore);
         return cachedStore;
       }
     } catch (err) {
@@ -308,11 +318,15 @@ export function getStore(): StoreSchema {
 }
 
 export function saveStore(store: StoreSchema): void {
-  ensureDir();
-  const tmpPath = `${STORE_PATH}.${process.pid}.${Date.now()}.tmp`;
-  fs.writeFileSync(tmpPath, JSON.stringify(store, null, 2), 'utf-8');
-  fs.renameSync(tmpPath, STORE_PATH);
   cachedStore = store;
+  try {
+    ensureDir();
+    const tmpPath = `${STORE_PATH}.${process.pid}.${Date.now()}.tmp`;
+    fs.writeFileSync(tmpPath, JSON.stringify(store, null, 2), 'utf-8');
+    fs.renameSync(tmpPath, STORE_PATH);
+  } catch (err) {
+    console.error('Failed to persist store.json:', err);
+  }
 }
 
 export function bumpConfigVersion(store: StoreSchema): void {
